@@ -1,11 +1,14 @@
 """Grava a tela de uma UI HTML local com Playwright (cursor, cliques e drag visíveis).
 
-Uso:
-    python3 scripts/screen_record.py screencaps/docuseal/index.html /tmp/rec
+Cada UI vive em screencaps/<nome>/ com um index.html e um take.py que define
+run(page, cur, box) — o roteiro de cliques daquela tela.
 
-Gera <out>/<nome>.webm e, se o ffmpeg existir, <out>/<nome>.mp4.
+Uso:
+    python3 scripts/screen_record.py screencaps/docuseal /tmp/rec
+
+Gera <out>/<nome>.webm e <out>/<nome>.mp4.
 """
-import math
+import importlib.util
 import subprocess
 import sys
 import time
@@ -49,52 +52,23 @@ def box(page, selector):
     return b["x"] + b["width"] / 2, b["y"] + b["height"] / 2
 
 
-def script(page, cur: Cursor):
-    """Roteiro da gravação do DocuSeal."""
-    time.sleep(1.1)
-
-    # 1. olhar a lista de documentos
-    cur.to(760, 520, 1.0)
-    time.sleep(0.5)
-    cur.to(640, 690, 0.7)
-    time.sleep(0.8)
-
-    # 2. abrir um documento novo
-    cur.click(*box(page, "#newdoc"), duration=0.9, settle=0.3)
-    page.evaluate("showEditor()")
-    time.sleep(1.3)
-
-    # 3. arrastar o campo de assinatura para o documento
-    fx, fy = box(page, "#fsig")
-    cur.to(fx, fy, 0.8)
-    time.sleep(0.35)
-    page.mouse.down()
-    page.evaluate("startDrag()")
-    time.sleep(0.25)
-    dx, dy = box(page, "#drop")
-    cur.to(dx + 120, dy - 60, 0.6)
-    cur.to(dx, dy, 0.75)
-    time.sleep(0.5)
-    page.evaluate("endDrag()")
-    page.mouse.up()
-    time.sleep(1.5)
-
-    # 4. voltar e ver o status virar assinado
-    page.evaluate("showList()")
-    time.sleep(0.9)
-    cur.to(1050, 430, 0.8)
-    time.sleep(0.6)
-    page.evaluate("markSigned('st2')")
-    time.sleep(0.9)
-    page.evaluate("markSigned('st4')")
-    time.sleep(1.6)
+def load_take(folder: Path):
+    """Carrega o roteiro take.py da pasta da UI."""
+    spec = importlib.util.spec_from_file_location(f"take_{folder.name}", folder / "take.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.run
 
 
-def main(html: str, outdir: str):
-    html_path = Path(html).resolve()
+def main(folder: str, outdir: str):
+    folder_path = Path(folder).resolve()
+    if folder_path.is_file():
+        folder_path = folder_path.parent
+    html_path = folder_path / "index.html"
+    take = load_take(folder_path)
     out = Path(outdir)
     out.mkdir(parents=True, exist_ok=True)
-    name = html_path.parent.name
+    name = folder_path.name
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", args=["--force-device-scale-factor=1"])
@@ -107,7 +81,7 @@ def main(html: str, outdir: str):
         page = ctx.new_page()
         page.goto(html_path.as_uri())
         page.wait_for_timeout(700)
-        script(page, Cursor(page))
+        take(page, Cursor(page), lambda sel: box(page, sel))
         video = page.video
         ctx.close()
         browser.close()

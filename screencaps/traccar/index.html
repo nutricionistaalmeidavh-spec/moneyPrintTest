@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Traccar</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
+html,body{width:1600px;height:1000px;overflow:hidden;font-family:Inter,system-ui,sans-serif;background:#f1f5f9;color:#0f172a}
+.app{display:flex;height:100%}
+.side{width:232px;background:#0f172a;color:#cbd5e1;display:flex;flex-direction:column;flex:none}
+.brand{display:flex;align-items:center;gap:11px;padding:22px 20px 18px}
+.brand .mark{width:34px;height:34px;border-radius:9px;background:#0ea5e9;display:flex;align-items:center;justify-content:center}
+.brand .name{font-weight:800;font-size:19px;color:#fff;letter-spacing:-.3px}
+.nav{padding:6px 12px;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;font-size:14.5px;font-weight:500;color:#94a3b8;text-decoration:none}
+.nav a .ic{width:18px;height:18px;flex:none}
+.nav a.on{background:#1e293b;color:#fff;font-weight:650}
+.badge{margin-left:auto;background:#ef4444;color:#fff;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:999px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:64px;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;padding:0 24px;gap:26px;flex:none}
+.stat{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:#475569}
+.stat b{font-size:17px;font-weight:800;color:#0f172a}
+.d{width:9px;height:9px;border-radius:50%}
+.g{background:#10b981}.b{background:#3b82f6}.r{background:#ef4444}.n{background:#94a3b8}
+.stat.alert b{color:#ef4444}
+.wrap{flex:1;display:flex;min-height:0}
+.map{flex:1;position:relative;background:#e8edf2;overflow:hidden}
+.panel{width:352px;flex:none;background:#fff;border-left:1px solid #e2e8f0;display:flex;flex-direction:column}
+.ph{padding:17px 20px 13px;font-size:12.5px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #f1f5f9}
+.veh{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #f5f8fb}
+.veh .vi{width:34px;height:34px;border-radius:9px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;flex:none}
+.veh .vn{font-size:15px;font-weight:700}
+.veh .vs{font-size:13px;color:#64748b;margin-top:2px}
+.veh .vst{margin-left:auto;font-size:13px;font-weight:650;color:#10b981;display:flex;align-items:center;gap:6px}
+.veh.alerting .vst{color:#ef4444}
+.veh.alerting{background:#fef3f2}
+.ev{padding:13px 20px;border-bottom:1px solid #f5f8fb;display:flex;gap:12px;align-items:flex-start}
+.ev .ei{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;background:#f1f5f9}
+.ev.new{background:#fef3f2;animation:pop .5s ease}
+.ev.new .ei{background:#fee2e2}
+@keyframes pop{0%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:none}}
+.ev .et{font-size:14px;font-weight:650}
+.ev .ed{font-size:12.5px;color:#64748b;margin-top:2px}
+.ev .eh{margin-left:auto;font-size:12.5px;color:#94a3b8;flex:none}
+.speed{position:absolute;background:#0f172a;color:#fff;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:7px;white-space:nowrap;transform:translate(-50%,-100%);pointer-events:none}
+.speed:after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#0f172a}
+#cur{position:fixed;z-index:99;width:22px;height:22px;pointer-events:none;left:-50px;top:-50px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.click{position:fixed;z-index:98;width:46px;height:46px;border-radius:50%;background:rgba(14,165,233,.35);pointer-events:none;transform:translate(-50%,-50%) scale(0)}
+@keyframes rip{0%{transform:translate(-50%,-50%) scale(.2);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+.click.go{animation:rip .5s ease-out forwards}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 16.5a6 6 0 0 1 0-9M16.5 7.5a6 6 0 0 1 0 9M4 20a11 11 0 0 1 0-16M20 4a11 11 0 0 1 0 16"/></svg></div><div class="name">Traccar</div></div>
+    <nav class="nav">
+      <a class="on" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4z"/><path d="M8 2v16M16 6v16"/></svg>Mapa</a>
+      <a href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Veículos</a>
+      <a href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Dispositivos</a>
+      <a href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Eventos<span class="badge" id="evbadge">3</span></a>
+      <a href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Relatórios</a>
+      <a href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Configurações</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <div class="stat"><span class="d g"></span>Online <b>12</b></div>
+      <div class="stat"><span class="d b"></span>Em movimento <b>8</b></div>
+      <div class="stat alert"><span class="d r"></span>Alerta <b id="nalert">2</b></div>
+      <div class="stat"><span class="d n"></span>Offline <b>2</b></div>
+    </div>
+
+    <div class="wrap">
+      <div class="map">
+        <svg width="1016" height="936" viewBox="0 0 1016 936" id="svg">
+          <rect width="1016" height="936" fill="#e8edf2"/>
+          <g fill="#f7fafc">
+            <rect x="40" y="40" width="210" height="150" rx="4"/><rect x="290" y="40" width="250" height="150" rx="4"/>
+            <rect x="580" y="40" width="180" height="150" rx="4"/><rect x="800" y="40" width="180" height="150" rx="4"/>
+            <rect x="40" y="230" width="210" height="200" rx="4"/><rect x="290" y="230" width="250" height="200" rx="4"/>
+            <rect x="580" y="230" width="180" height="200" rx="4"/><rect x="800" y="230" width="180" height="200" rx="4"/>
+            <rect x="40" y="470" width="210" height="180" rx="4"/><rect x="290" y="470" width="250" height="180" rx="4"/>
+            <rect x="580" y="470" width="180" height="180" rx="4"/><rect x="800" y="470" width="180" height="180" rx="4"/>
+            <rect x="40" y="690" width="210" height="200" rx="4"/><rect x="580" y="690" width="180" height="200" rx="4"/>
+            <rect x="800" y="690" width="180" height="200" rx="4"/>
+          </g>
+          <rect x="290" y="690" width="250" height="200" rx="6" fill="#d8eddb"/>
+          <path d="M0 620 C 180 600, 300 680, 520 650 S 860 700, 1016 660" stroke="#bcd9ef" stroke-width="26" fill="none" opacity=".75"/>
+          <g stroke="#fff" stroke-width="13" stroke-linecap="round">
+            <path d="M265 20 V 916"/><path d="M555 20 V 916"/><path d="M775 20 V 916"/>
+            <path d="M20 210 H 996"/><path d="M20 450 H 996"/><path d="M20 668 H 996"/>
+          </g>
+          <path d="M20 112 H 996" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+          <circle id="fence" cx="775" cy="450" r="112" fill="#ef4444" fill-opacity=".08" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="9 7"/>
+          <text x="775" y="330" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#b91c1c" opacity=".85">CERCA · CD Ribeirão</text>
+          <path id="r1" d="M60 112 H 420 V 450 H 915" fill="none" stroke="#2563eb" stroke-width="4.5" stroke-dasharray="11 8" opacity=".9"/>
+          <path id="r2" d="M960 210 H 555 V 668 H 180" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="11 8" opacity=".55"/>
+          <path id="r3" d="M265 880 V 668 H 775 V 560" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="11 8" opacity=".55"/>
+          <g id="m1"></g><g id="m2"></g><g id="m3"></g>
+          <g transform="translate(60,112)"><circle r="13" fill="#fff" stroke="#94a3b8" stroke-width="2"/><circle r="4.5" fill="#64748b"/></g>
+        </svg>
+        <div class="speed" id="sp1" style="left:60px;top:100px">TRC-001 · 0 km/h</div>
+      </div>
+
+      <div class="panel">
+        <div class="ph">Veículos</div>
+        <div class="veh" id="v1"><div class="vi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="vn">TRC-001</div><div class="vs" id="v1s">Em movimento · BR-116</div></div><div class="vst"><span class="d g"></span><span id="v1t">Online</span></div></div>
+        <div class="veh"><div class="vi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="vn">TRC-002</div><div class="vs">60 km/h · Av. Independência</div></div><div class="vst"><span class="d g"></span>Online</div></div>
+        <div class="veh"><div class="vi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="vn">TRC-003</div><div class="vs">Parado há 12 min</div></div><div class="vst"><span class="d g"></span>Online</div></div>
+        <div class="veh"><div class="vi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="vn">TRC-004</div><div class="vs">48 km/h · Rod. Anhanguera</div></div><div class="vst"><span class="d g"></span>Online</div></div>
+        <div class="ph" style="border-top:1px solid #f1f5f9">Últimos eventos</div>
+        <div id="evlist">
+          <div class="ev"><div class="ei"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><div class="et">Excesso de velocidade</div><div class="ed">TRC-002 · 94 km/h</div></div><div class="eh">11:08</div></div>
+          <div class="ev"><div class="ei"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><div class="et">Entrada em cerca</div><div class="ed">TRC-001 · CD Ribeirão</div></div><div class="eh">11:03</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<svg id="cur" viewBox="0 0 24 24"><path d="M5 2l14 10-6 1 3 6-2.5 1.2-3-6L5 18z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+var cur=document.getElementById('cur');
+addEventListener('mousemove',function(e){cur.style.left=(e.clientX-2)+'px';cur.style.top=(e.clientY-1)+'px'},true);
+addEventListener('mousedown',function(e){var d=document.createElement('div');d.className='click';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('go')});setTimeout(function(){d.remove()},600)},true);
+
+var NS='http://www.w3.org/2000/svg';
+function truck(color){
+  var g=document.createElementNS(NS,'g');
+  g.innerHTML='<circle r="17" fill="'+color+'" fill-opacity=".18"/><circle r="11" fill="'+color+'" stroke="#fff" stroke-width="2.5"/>'+
+    '<path d="M-5.5 -3.2 h7 v4 h2.6 l2 2.2 v2.2 h-11.6 z" fill="#fff" transform="scale(.82)"/>';
+  return g;
+}
+var runners=[];
+function ride(pathId,groupId,color,speed,offset){
+  var p=document.getElementById(pathId),g=document.getElementById(groupId);
+  g.appendChild(truck(color));
+  var L=p.getTotalLength(),s=(offset||0)*L;
+  runners.push({p:p,g:g,L:L,s:s,v:speed,id:groupId});
+  return runners[runners.length-1];
+}
+ride('r2','m2','#10b981',62,.18);
+ride('r3','m3','#f59e0b',48,.32);
+var r1=ride('r1','m1','#2563eb',0,.42);
+var sp1=document.getElementById('sp1'),fired=false,inside=false,last=performance.now();
+function tick(now){
+  var dt=(now-last)/1000;last=now;
+  runners.forEach(function(r){
+    if(r.id==='m1'){ r.s=Math.min(r.s+r.v*dt,r.L-2); if(r.s>=r.L-2){r.v=0} }
+    else { r.s=(r.s+r.v*dt)%r.L; }
+    var pt=r.p.getPointAtLength(r.s);
+    r.g.setAttribute('transform','translate('+pt.x+','+pt.y+')');
+    if(r.id==='m1'){
+      sp1.style.left=pt.x+'px';sp1.style.top=(pt.y-26)+'px';
+      sp1.textContent='TRC-001 · '+(r.v>0?89:0)+' km/h';
+      var dx=pt.x-775,dy=pt.y-450,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<110){inside=true}
+      if(!fired&&inside&&d>116&&r.v>0){fired=true;window.fenceAlert()}
+    }
+  });
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+window.startTruck=function(){r1.v=145};
+window.fenceAlert=function(){
+  document.getElementById('nalert').textContent='3';
+  document.getElementById('evbadge').textContent='4';
+  var v=document.getElementById('v1');v.classList.add('alerting');
+  document.getElementById('v1t').textContent='Alerta';
+  document.getElementById('v1s').textContent='89 km/h · saiu da cerca';
+  var el=document.createElement('div');el.className='ev new';
+  el.innerHTML='<div class="ei"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.3"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>'+
+    '<div><div class="et">Saída de cerca</div><div class="ed">TRC-001 · CD Ribeirão</div></div><div class="eh">11:11</div>';
+  var list=document.getElementById('evlist');list.insertBefore(el,list.firstChild);
+  var f=document.getElementById('fence');f.setAttribute('stroke-width','4');f.setAttribute('fill-opacity','.16');
+};
+</script>
+</body>
+</html>

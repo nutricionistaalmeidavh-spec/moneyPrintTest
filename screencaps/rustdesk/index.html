@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>RustDesk</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
+html,body{width:1600px;height:1000px;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#0f172a}
+body{background:linear-gradient(145deg,#1e2a44,#38406b 55%,#4c3a63);display:flex;align-items:center;justify-content:center}
+.win{width:1060px;height:720px;background:#fff;border-radius:14px;box-shadow:0 36px 90px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column}
+.bar{height:46px;background:#f8fafc;border-bottom:1px solid #e8edf3;display:flex;align-items:center;padding:0 16px;gap:11px;flex:none}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.bt{font-size:14px;font-weight:650;color:#475569;display:flex;align-items:center;gap:9px;margin-left:6px}
+.lg{width:22px;height:22px;border-radius:6px;background:#0071ff;display:flex;align-items:center;justify-content:center}
+.inner{flex:1;display:flex;min-height:0}
+.nv{width:74px;background:#f8fafc;border-right:1px solid #eef2f7;flex:none;display:flex;flex-direction:column;align-items:center;padding-top:16px;gap:8px}
+.nv a{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#94a3b8}
+.nv a.on{background:#e6f0ff;color:#0071ff}
+.cols{flex:1;display:flex;padding:26px 28px;gap:26px;min-width:0}
+.col{flex:1;min-width:0}
+h3{font-size:13px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px}
+.card{background:#f8fafc;border:1px solid #e8edf3;border-radius:13px;padding:20px}
+.lbl{font-size:13px;color:#64748b;margin-bottom:6px}
+.idv{font-size:31px;font-weight:800;letter-spacing:1.5px;display:flex;align-items:center;gap:12px}
+.cp{width:30px;height:30px;border-radius:8px;background:#e6f0ff;display:flex;align-items:center;justify-content:center}
+.pw{display:flex;align-items:center;gap:10px;margin-top:17px}
+.pwv{font-size:21px;font-weight:750;letter-spacing:4px;color:#334155}
+.ready{display:flex;align-items:center;gap:9px;margin-top:18px;font-size:13.5px;color:#16a34a;font-weight:650}
+.dot{width:8px;height:8px;border-radius:50%;background:#16a34a}
+.inp{height:54px;border:2px solid #e2e8f0;border-radius:11px;display:flex;align-items:center;padding:0 16px;font-size:21px;font-weight:700;letter-spacing:1.5px;color:#0f172a;background:#fff;margin-bottom:14px}
+.inp.focus{border-color:#0071ff;box-shadow:0 0 0 4px rgba(0,113,255,.12)}
+.ph{color:#cbd5e1;font-weight:600;letter-spacing:.5px;font-size:17px}
+.caret{width:2px;height:24px;background:#0071ff;margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.btns{display:flex;gap:11px}
+.b{flex:1;height:46px;border-radius:10px;font-size:14.5px;font-weight:700;font-family:inherit;border:0;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.b.pri{background:#0071ff;color:#fff;box-shadow:0 3px 12px rgba(0,113,255,.3)}
+.b.sec{background:#eef2f7;color:#475569}
+.rec{margin-top:24px}
+.r{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid #e8edf3;border-radius:11px;margin-bottom:9px}
+.r .ri{width:36px;height:36px;border-radius:9px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;flex:none}
+.r .rn{font-size:14.5px;font-weight:650}
+.r .rd{font-size:12.5px;color:#94a3b8;margin-top:2px}
+.r .rs{margin-left:auto;font-size:12.5px;font-weight:650;color:#16a34a}
+/* sessão remota */
+.sess{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,15,30,.6)}
+.sess.show{display:flex}
+.rw{width:1180px;height:780px;background:#0b1220;border-radius:13px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.rb{height:44px;background:#121a2b;display:flex;align-items:center;padding:0 16px;gap:14px;color:#cbd5e1;font-size:13.5px;font-weight:600;flex:none}
+.live{display:flex;align-items:center;gap:7px;color:#22c55e}
+.rtools{margin-left:auto;display:flex;gap:9px}
+.rtools span{width:30px;height:30px;border-radius:8px;background:#1c2740;display:flex;align-items:center;justify-content:center}
+.desk{flex:1;background:linear-gradient(160deg,#17315c,#2b5c8f 60%,#3f7f9c);position:relative;padding:22px}
+.ic{width:74px;text-align:center;color:#e2e8f0;font-size:11.5px;margin-bottom:18px}
+.ic .sq{width:46px;height:46px;border-radius:10px;background:rgba(255,255,255,.2);margin:0 auto 7px;display:flex;align-items:center;justify-content:center}
+.rwin{position:absolute;left:220px;top:110px;width:720px;height:440px;background:#fff;border-radius:10px;box-shadow:0 22px 50px rgba(0,0,0,.42);overflow:hidden;animation:up .4s ease}
+@keyframes up{0%{opacity:0;transform:translateY(18px) scale(.98)}100%{opacity:1;transform:none}}
+.rwb{height:38px;background:#f1f5f9;display:flex;align-items:center;padding:0 14px;gap:8px;font-size:13px;font-weight:650;color:#475569}
+.rwc{padding:22px 26px}
+.rwc .ln{height:10px;border-radius:5px;background:#eef2f7;margin-bottom:11px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;margin-top:20px}
+.bars i{flex:1;background:linear-gradient(180deg,#0071ff,#56a3ff);border-radius:6px 6px 0 0;display:block}
+.tb{position:absolute;left:0;right:0;bottom:0;height:46px;background:rgba(10,16,30,.72);display:flex;align-items:center;padding:0 16px;gap:10px}
+.tb i{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.18);display:block}
+#cur{position:fixed;z-index:99;width:22px;height:22px;pointer-events:none;left:-50px;top:-50px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.click{position:fixed;z-index:98;width:46px;height:46px;border-radius:50%;background:rgba(0,113,255,.35);pointer-events:none;transform:translate(-50%,-50%) scale(0)}
+@keyframes rip{0%{transform:translate(-50%,-50%) scale(.2);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+.click.go{animation:rip .5s ease-out forwards}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="bt"><div class="lg"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>RustDesk</div></div>
+  <div class="inner">
+    <div class="nv">
+      <a class="on" href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></a>
+      <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M12 4v12M7 11l5 5 5-5"/></svg></a>
+      <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></a>
+      <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M3 12h3M18 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></a>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>Sua área de trabalho</h3>
+        <div class="card">
+          <div class="lbl">Seu ID</div>
+          <div class="idv">938 421 067 <span class="cp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0071ff" stroke-width="2.2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></span></div>
+          <div class="pw"><div><div class="lbl" style="margin:0">Senha de uso único</div><div class="pwv">m7k2x9</div></div></div>
+          <div class="ready"><span class="dot"></span>Pronto para receber conexões</div>
+        </div>
+        <div class="rec">
+          <h3>Recentes</h3>
+          <div class="r"><div class="ri"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0071ff" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg></div><div><div class="rn">PC-RECEPÇÃO</div><div class="rd">214 905 338</div></div><div class="rs">Online</div></div>
+          <div class="r"><div class="ri"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg></div><div><div class="rn">NOTE-VICTOR</div><div class="rd">771 230 884</div></div><div class="rs" style="color:#94a3b8">Offline</div></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <h3>Controlar outro dispositivo</h3>
+        <div class="inp" id="inp"><span class="ph" id="ph">ID do dispositivo</span><span id="typed" style="display:none"></span><span class="caret" id="caret" style="display:none"></span></div>
+        <div class="btns">
+          <button class="b pri" id="conn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Conectar</button>
+          <button class="b sec"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 20h16M12 4v12M7 11l5 5 5-5"/></svg>Arquivos</button>
+        </div>
+        <div class="card" style="margin-top:22px;background:#f0f7ff;border-color:#d6e8ff">
+          <div style="font-size:14px;font-weight:700;margin-bottom:7px;color:#0b4fa8">Servidor próprio</div>
+          <div style="font-size:13.5px;color:#3a5d85;line-height:1.5">relay.artisys.dev · criptografia ponta a ponta. Nenhum dado passa por servidor de terceiros.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sess" id="sess"><div class="rw">
+  <div class="rb"><div class="live"><span class="dot" style="background:#22c55e"></span>Conectado</div><span>PC-RECEPÇÃO · 214 905 338</span><span style="color:#64748b">1920x1080 · 38 ms</span>
+    <div class="rtools"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><path d="M4 20h16M12 4v12M7 11l5 5 5-5"/></svg></span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span></div></div>
+  <div class="desk">
+    <div class="ic"><div class="sq"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/></svg></div>Sistema</div>
+    <div class="ic"><div class="sq"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></svg></div>Arquivos</div>
+    <div class="rwin">
+      <div class="rwb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"><path d="M3 3v18h18"/></svg>Relatório mensal — ERP</div>
+      <div class="rwc">
+        <div class="ln" style="width:52%"></div><div class="ln" style="width:38%"></div>
+        <div class="bars"><i style="height:48%"></i><i style="height:66%"></i><i style="height:40%"></i><i style="height:84%"></i><i style="height:58%"></i><i style="height:94%"></i><i style="height:72%"></i></div>
+      </div>
+    </div>
+    <div class="tb"><i></i><i></i><i></i><i></i></div>
+  </div>
+</div></div>
+
+<svg id="cur" viewBox="0 0 24 24"><path d="M5 2l14 10-6 1 3 6-2.5 1.2-3-6L5 18z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+<script>
+var cur=document.getElementById('cur');
+addEventListener('mousemove',function(e){cur.style.left=(e.clientX-2)+'px';cur.style.top=(e.clientY-1)+'px'},true);
+addEventListener('mousedown',function(e){var d=document.createElement('div');d.className='click';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('go')});setTimeout(function(){d.remove()},600)},true);
+window.focusInput=function(){document.getElementById('inp').classList.add('focus');document.getElementById('ph').style.display='none';
+  var t=document.getElementById('typed');t.style.display='inline';document.getElementById('caret').style.display='inline-block'};
+window.typeId=function(txt){document.getElementById('typed').textContent=txt};
+window.connect=function(){var b=document.getElementById('conn');b.innerHTML='Conectando…';
+  setTimeout(function(){document.getElementById('sess').classList.add('show')},700)};
+</script>
+</body>
+</html>
