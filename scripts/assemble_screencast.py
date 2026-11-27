@@ -38,7 +38,7 @@ def window(name, out, mask_until=None, mask_boxes=()):
         for ct in clicks:
             if 0 <= t - ct < 0.45:
                 k = (t - ct) / 0.45; r = 10 + 26 * k
-                dr.ellipse((x - r, y - r, x + r, y + r), fill=(232, 96, 44, int(110 * (1 - k))))
+                dr.ellipse((x - r, y - r, x + r, y + r), fill=(132, 72, 236, int(110 * (1 - k))))
         cursor(dr, x, y)
         im.save(tmp / f"{n}.jpg", quality=92)
     lines = []

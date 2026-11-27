@@ -28,6 +28,13 @@ from .editorial_short import (
 )
 
 W, H, FPS = 1080, 1920, 30
+ACCENT = ORANGE
+
+
+def hex_rgb(h: str):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
 WIN = (40, 520, 1000, 700)         # janela da gravação: x, y, w, h
 WIN_AR = WIN[2] / WIN[3]
 
@@ -103,7 +110,8 @@ def draw_screen(c, clip: Clip, t_clip: float, rect, a=1.0, lift=0.0):
     c.drawRoundRect(skia.Rect.MakeXYWH(x, y, w, h), 30, 30, paint((226, 228, 234), a, "stroke", 3))
 
 
-def caret(c, x, y, w, h, a=1.0, color=ORANGE):
+def caret(c, x, y, w, h, a=1.0, color=None):
+    color = color or ACCENT
     """Cantos de destaque, como uma mira sobre a tela."""
     s, t_ = 34, 6
     for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
@@ -153,7 +161,7 @@ def seg_screen(c, t, d, p, clip: Clip):
         if p.get("badge"):
             tw = font("sans", size).measureText(p["label"])
             bx = W / 2 - (tw + 96) / 2
-            tile(c, bx + 40, 452 - 22, 80, str(p["badge"]), ORANGE, la, scale=0.8 + 0.2 * out_back(prog(t, 0, 0.35)))
+            tile(c, bx + 40, 452 - 22, 80, str(p["badge"]), ACCENT, la, scale=0.8 + 0.2 * out_back(prog(t, 0, 0.35)))
             text(c, p["label"], bx + 100, 452, "sans", size, INK, la, align="left", dy=(1 - la) * 16)
         else:
             text(c, p["label"], W / 2, 452, "sans", size, INK, la, dy=(1 - la) * 16)
@@ -185,7 +193,7 @@ def seg_cta(c, t, d, p, clip):
     for i, ln in enumerate(p["lines"]):
         la = out_cubic(prog(t, 0.2 + i * 0.22, 0.45))
         text(c, ln, W / 2, 790 + i * 104, "sans", fit_size(ln, "sans", 86, 720), INK, la, dy=(1 - la) * 18)
-    text(c, p.get("sub", ""), W / 2, 1050, "serif", 48, ORANGE, out_cubic(prog(t, 0.7, 0.4)))
+    text(c, p.get("sub", ""), W / 2, 1050, "serif", 48, ACCENT, out_cubic(prog(t, 0.7, 0.4)))
 
 
 def seg_hook(c, t, d, p, clip):
@@ -193,7 +201,7 @@ def seg_hook(c, t, d, p, clip):
     pulse = 1 + 0.035 * math.sin(min(t, 0.6) / 0.6 * math.pi)
     c.save(); c.translate(W / 2, 760); c.scale(pulse, pulse); c.translate(-W / 2, -760)
     for i, ln in enumerate(p["lines"]):
-        col = RED if i == len(p["lines"]) - 1 else INK
+        col = ACCENT if i == len(p["lines"]) - 1 else INK
         size = fit_size(ln, "sans", p.get("size", 150) if i else 104, 960)
         text(c, ln, W / 2, 640 + i * 170, "sans", size, col, 1.0)
     c.restore()
@@ -202,7 +210,7 @@ def seg_hook(c, t, d, p, clip):
         if k > 0:
             f = font("sansb", 54); tw = f.measureText(p["sub"])
             rrect(c, W / 2 - tw / 2 - 44, 990, tw + 88, 112, 56, WHITE, min(1, k), shadow=True, scale=0.85 + 0.15 * k)
-            text(c, p["sub"], W / 2, 1066, "sansb", 54, RED, min(1, k))
+            text(c, p["sub"], W / 2, 1066, "sansb", 54, ACCENT, min(1, k))
 
 
 def seg_stat(c, t, d, p, clip):
@@ -210,7 +218,7 @@ def seg_stat(c, t, d, p, clip):
     k = out_back(prog(t, 0.0, 0.5)); a = min(1.0, out_cubic(prog(t, 0, 0.25)))
     rrect(c, 110, 560, 860, 700, 48, WHITE, a, shadow=True, scale=0.92 + 0.08 * k)
     n = p["number"]
-    text(c, n, W / 2, 860, "sans", fit_size(n, "sans", 230, 760), ORANGE, a, dy=(1 - k) * 30)
+    text(c, n, W / 2, 860, "sans", fit_size(n, "sans", 230, 760), ACCENT, a, dy=(1 - k) * 30)
     text(c, p["label"], W / 2, 980, "sans", fit_size(p["label"], "sans", 62, 760), INK, out_cubic(prog(t, 0.25, 0.35)))
     if p.get("sub"):
         text(c, p["sub"], W / 2, 1090, "serif", 46, MUTED, out_cubic(prog(t, 0.45, 0.35)))
@@ -221,7 +229,7 @@ def seg_comment(c, t, d, p, clip):
     a = out_cubic(prog(t, 0, 0.2)); k = out_back(prog(t, 0.12, 0.5))
     text(c, p.get("top", "COMENTA"), W / 2, 700, "sans", 110, INK, a, dy=(1 - a) * 20)
     kw = p["keyword"]; ks = fit_size(kw, "sans", 170, 800); f = font("sans", ks); tw = f.measureText(kw)
-    rrect(c, W / 2 - tw / 2 - 60, 770, tw + 120, 230, 60, ORANGE, min(1, k), shadow=True, scale=0.8 + 0.2 * k)
+    rrect(c, W / 2 - tw / 2 - 60, 770, tw + 120, 230, 60, ACCENT, min(1, k), shadow=True, scale=0.8 + 0.2 * k)
     text(c, kw, W / 2, 885 + ks * 0.36, "sans", ks, WHITE, min(1, k))
     text(c, p.get("sub", ""), W / 2, 1110, "serif", 52, MUTED, out_cubic(prog(t, 0.4, 0.35)))
 
@@ -236,7 +244,7 @@ def header(c, t, tool):
     text(c, "ferramenta open source", W / 2, 215, "serif", 42, MUTED, k)
     f = font("sans", 62)
     half = f.measureText(tool) / 2
-    tile(c, W / 2 - half - 112, 272, 84, tool[:1].upper(), ORANGE, k,
+    tile(c, W / 2 - half - 112, 272, 84, tool[:1].upper(), ACCENT, k,
          scale=0.8 + 0.2 * out_back(prog(t, 0.05, 0.5)))
     text(c, tool, W / 2 + 46, 334, "sans", 62, INK, k, dy=(1 - k) * 14)
 
@@ -263,7 +271,7 @@ def captions(c, t, chunks):
                         26, paint(WHITE, 0.88 * a, blur=0))
         for w, wa, wb in ch:
             live = wa - 0.05 <= t <= wb + 0.05
-            text(c, w, x, y, "sans", size, ORANGE if live else INK, a, align="left")
+            text(c, w, x, y, "sans", size, ACCENT if live else INK, a, align="left")
             x += f.measureText(w) + gap
 
 
@@ -294,7 +302,9 @@ def render(man, work: Path, out: Path) -> Path:
             clips[path] = Clip(Path(path), work)
         return clips[path]
 
-    bg = Background()
+    global ACCENT
+    ACCENT = hex_rgb(man.get("accent", "#E8602C"))
+    bg = Background(glow=tuple(int(255 - (255 - ch) * 0.25) for ch in ACCENT))
     surf = skia.Surface(W, H)
     c = surf.getCanvas()
     arr = np.empty((H, W, 4), np.uint8)

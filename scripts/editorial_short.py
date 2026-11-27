@@ -182,7 +182,8 @@ def lock(c, x, y, s, color=INK, a=1.0):
 
 # ------------------------------------------------------------------ background
 class Background:
-    def __init__(self):
+    def __init__(self, glow=(255, 214, 190)):
+        self.glow = glow
         surf = skia.Surface(W, H)
         c = surf.getCanvas()
         c.clear(skia.ColorSetRGB(244, 245, 247))
@@ -199,7 +200,7 @@ class Background:
             x = bx + 40 * math.sin(t * 0.35 + i * 2.1)
             y = by + 50 * math.cos(t * 0.28 + i)
             c.drawCircle(x, y, r, paint((236, 238, 242), ca, blur=95))
-            c.drawCircle(x + 200, y - 160, r * 0.5, paint((255, 214, 190), 0.30, blur=110))
+            c.drawCircle(x + 200, y - 160, r * 0.5, paint(self.glow, 0.30, blur=110))
 
 
 # ------------------------------------------------------------------ beats
