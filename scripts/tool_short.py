@@ -196,21 +196,126 @@ def seg_cta(c, t, d, p, clip):
     text(c, p.get("sub", ""), W / 2, 1050, "serif", 48, ACCENT, out_cubic(prog(t, 0.7, 0.4)))
 
 
+# ------------------------------------------------------------------ engrenagens do hook
+def gear_path(cx, cy, teeth, module, angle):
+    """Contorno de uma engrenagem (dentes trapezoidais) centrada em cx, cy."""
+    r = module * teeth / 2
+    ro, rr = r + module * 0.95, r - module * 1.15
+    path = skia.Path()
+    step = 2 * math.pi / teeth
+    for i in range(teeth):
+        a0 = angle + i * step
+        pts = [(rr, a0 - step * 0.30), (ro, a0 - step * 0.17), (ro, a0 + step * 0.17), (rr, a0 + step * 0.30), (rr, a0 + step * 0.5)]
+        for j, (rad, aa) in enumerate(pts):
+            x, y = cx + rad * math.cos(aa), cy + rad * math.sin(aa)
+            if i == 0 and j == 0:
+                path.moveTo(x, y)
+            else:
+                path.lineTo(x, y)
+    path.close()
+    return path
+
+
+def gear_train(spec, module, x0, y0):
+    """Posiciona engrenagens em cadeia: spec = [(dentes, direção_em_graus_a_partir_da_anterior, rótulo, cor)]."""
+    out, prev = [], None
+    for n, ang, label, col in spec:
+        r = module * n / 2
+        if prev is None:
+            cx, cy = x0, y0
+        else:
+            th = math.radians(ang)
+            d = prev["r"] + r
+            cx, cy = prev["cx"] + d * math.cos(th), prev["cy"] + d * math.sin(th)
+        g = {"n": n, "r": r, "cx": cx, "cy": cy, "label": label, "col": col, "theta": math.radians(ang) if prev else 0.0}
+        out.append(g); prev = g
+    return out
+
+
+def draw_gears(c, t, gears, module, spin0=2.6, spin=0.9, a=1.0, scale=1.0):
+    """Gira o trem de engrenagens com fase de encaixe correta; acelera no início e assenta."""
+    # ângulo da primeira engrenagem: arranque rápido que desacelera até velocidade de cruzeiro
+    phiA = spin * t + (spin0 - spin) * (1 - math.exp(-t * 2.2)) / 2.2 + 0.15
+    phis = [phiA]
+    for i in range(1, len(gears)):
+        A, B = gears[i - 1], gears[i]
+        th = B["theta"]
+        phis.append(-(A["n"] / B["n"]) * (phis[-1] - th) + th + math.pi + math.pi / B["n"])
+    gx = sum(g["cx"] for g in gears) / len(gears); gy = sum(g["cy"] for g in gears) / len(gears)
+    c.save(); c.translate(gx, gy); c.scale(scale, scale); c.translate(-gx, -gy)
+    for g, ph in zip(gears, phis):
+        path = gear_path(g["cx"], g["cy"], g["n"], module, ph)
+        sh = skia.Path(path); sh.offset(0, 14)
+        c.drawPath(sh, paint((20, 22, 30), 0.16 * a, blur=22))
+        c.drawPath(path, paint(WHITE, a))
+        c.drawPath(path, paint(g["col"], a, "stroke", 5))
+        c.drawCircle(g["cx"], g["cy"], g["r"] * 0.46, paint(g["col"], 0.12 * a))
+        c.drawCircle(g["cx"], g["cy"], g["r"] * 0.46, paint(g["col"], a, "stroke", 4))
+        # raios girando junto, para o giro ficar evidente
+        for k in range(3):
+            aa = ph + k * 2 * math.pi / 3
+            c.drawLine(g["cx"] + g["r"] * 0.5 * math.cos(aa), g["cy"] + g["r"] * 0.5 * math.sin(aa),
+                       g["cx"] + g["r"] * 0.74 * math.cos(aa), g["cy"] + g["r"] * 0.74 * math.sin(aa), paint(g["col"], 0.55 * a, "stroke", 5))
+        size = g["r"] * 0.52
+        text(c, g["label"], g["cx"], g["cy"] + size * 0.36, "sans", size, g["col"], a)
+    c.restore()
+    return phis
+
+
+def draw_coins(c, t, x, y, a=1.0, start=0.9, every=0.32):
+    """Moedas de R$ saltando do encaixe das engrenagens (dinheiro que deixa de ser pago)."""
+    i = 0
+    while start + i * every <= t:
+        t0 = start + i * every; lt = t - t0
+        if lt < 1.3:
+            side = -1 if i % 2 else 1
+            vx = side * (150 + 70 * ((i * 37) % 5)); vy = -(820 + 60 * ((i * 53) % 4))
+            px = x + vx * lt; py = y + vy * lt + 0.5 * 1500 * lt * lt
+            k = out_back(prog(lt, 0, 0.25)); fade = 1 - in_out(prog(lt, 0.9, 0.4))
+            rad = 34 * (0.4 + 0.6 * k)
+            c.drawCircle(px, py + 6, rad, paint((20, 22, 30), 0.15 * a * fade, blur=10))
+            c.drawCircle(px, py, rad, paint(ACCENT, a * fade))
+            c.drawCircle(px, py, rad * 0.78, paint(WHITE, 0.25 * a * fade, "stroke", 3))
+            text(c, "R$", px, py + rad * 0.3, "sans", rad * 0.78, WHITE, a * fade)
+        i += 1
+
+
 def seg_hook(c, t, d, p, clip):
-    """Hook: texto gigante já visível no primeiro frame (sem fade), preço entra em seguida."""
+    """Hook: texto gigante já visível no primeiro frame (sem fade); com "gears", engrenagens girando embaixo."""
+    if p.get("gears"):
+        ty, step, py = 470, 160, 760
+    else:
+        ty, step, py = 640, 170, 1066
     pulse = 1 + 0.035 * math.sin(min(t, 0.6) / 0.6 * math.pi)
-    c.save(); c.translate(W / 2, 760); c.scale(pulse, pulse); c.translate(-W / 2, -760)
+    c.save(); c.translate(W / 2, ty + 80); c.scale(pulse, pulse); c.translate(-W / 2, -ty - 80)
     for i, ln in enumerate(p["lines"]):
         col = ACCENT if i == len(p["lines"]) - 1 else INK
         size = fit_size(ln, "sans", p.get("size", 150) if i else 104, 960)
-        text(c, ln, W / 2, 640 + i * 170, "sans", size, col, 1.0)
+        text(c, ln, W / 2, ty + i * step, "sans", size, col, 1.0)
     c.restore()
+    if p.get("gears"):
+        labels = p.get("gear_labels", ["D", "T", "O", "R"])
+        cols = [ACCENT, INK, ACCENT, INK]
+        spec = [(18, 0, labels[0], cols[0]), (12, -28, labels[1], cols[1]), (16, 30, labels[2], cols[2]), (11, -34, labels[3], cols[3])]
+        module = 18
+        gs = gear_train(spec, module, 0, 0)
+        minx = min(g["cx"] - g["r"] for g in gs); maxx = max(g["cx"] + g["r"] for g in gs)
+        miny = min(g["cy"] - g["r"] for g in gs); maxy = max(g["cy"] + g["r"] for g in gs)
+        ox = W / 2 - (minx + maxx) / 2; oy = 1110 - (miny + maxy) / 2
+        for g in gs:
+            g["cx"] += ox; g["cy"] += oy
+        sc = 0.9 + 0.1 * out_back(prog(t, 0, 0.45))
+        A, B = gs[0], gs[1]
+        mx = A["cx"] + (B["cx"] - A["cx"]) * A["r"] / (A["r"] + B["r"])
+        my = A["cy"] + (B["cy"] - A["cy"]) * A["r"] / (A["r"] + B["r"])
+        draw_coins(c, t, mx, my - 20)
+        draw_gears(c, t, gs, module, scale=sc)
     if p.get("sub"):
         k = out_back(prog(t, 0.35, 0.45))
         if k > 0:
             f = font("sansb", 54); tw = f.measureText(p["sub"])
-            rrect(c, W / 2 - tw / 2 - 44, 990, tw + 88, 112, 56, WHITE, min(1, k), shadow=True, scale=0.85 + 0.15 * k)
-            text(c, p["sub"], W / 2, 1066, "sansb", 54, ACCENT, min(1, k))
+            rrect(c, W / 2 - tw / 2 - 44, py - 76, tw + 88, 112, 56, WHITE, min(1, k), shadow=True, scale=0.85 + 0.15 * k)
+            text(c, p["sub"], W / 2, py, "sansb", 54, ACCENT, min(1, k))
 
 
 def seg_stat(c, t, d, p, clip):

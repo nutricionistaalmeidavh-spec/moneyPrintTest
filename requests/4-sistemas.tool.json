@@ -15,7 +15,14 @@
         "4 SISTEMAS QUE",
         "VOCÊ PAGA CARO"
       ],
-      "sub": "e estão de graça no GitHub"
+      "sub": "e estão de graça no GitHub",
+      "gears": true,
+      "gear_labels": [
+        "D",
+        "T",
+        "O",
+        "R"
+      ]
     },
     {
       "at": "Um",
@@ -226,7 +233,14 @@
         "4 SISTEMAS QUE",
         "VOCÊ PAGA CARO"
       ],
-      "sub": "e estão de graça no GitHub"
+      "sub": "e estão de graça no GitHub",
+      "gears": true,
+      "gear_labels": [
+        "D",
+        "T",
+        "O",
+        "R"
+      ]
     }
   ],
   "accent": "#8448EC"
