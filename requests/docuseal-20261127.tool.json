@@ -1,0 +1,102 @@
+{
+  "tool": "DocuSeal",
+  "handle": "@artisysdev",
+  "voice": "/tmp/short/voz.mp3",
+  "clip": "/tmp/rec/docuseal.mp4",
+  "narration": "Dez pessoas assinando contrato no DocuSign custam quatro mil e oitocentos dólares por ano. Isso aqui faz a mesma coisa, no seu próprio servidor, por zero por usuário. Chama DocuSeal. Você sobe o PDF, arrasta os campos de assinatura e manda pro cliente. E acompanha em tempo real quem já assinou e quem ainda está pendente. Quase dezoito mil estrelas no GitHub, licença AGPL, e roda numa VPS de trinta reais. Salva esse vídeo. Toda semana eu trago mais uma.",
+  "segments": [
+    {
+      "at": "Dez",
+      "kind": "price",
+      "villain": "DocuSign",
+      "plan": "Business Pro · 10 usuários",
+      "price": "US$ 4.800",
+      "per": "por ano, só para assinar"
+    },
+    {
+      "at": "Isso",
+      "kind": "screen",
+      "note": "o painel roda no seu servidor",
+      "t0": 0.8,
+      "speed": 1.0,
+      "delay": 0.6,
+      "ramp": 2.0,
+      "from": [
+        180,
+        140,
+        1260,
+        520
+      ],
+      "to": [
+        250,
+        250,
+        820,
+        330
+      ]
+    },
+    {
+      "at": "Você",
+      "kind": "screen",
+      "label": "Arrasta e envia",
+      "note": "campo de assinatura no PDF",
+      "t0": 11.3,
+      "speed": 1.0,
+      "delay": 0.7,
+      "ramp": 2.6,
+      "from": [
+        260,
+        80,
+        1320,
+        820
+      ],
+      "to": [
+        300,
+        130,
+        800,
+        560
+      ]
+    },
+    {
+      "at": "acompanha",
+      "kind": "screen",
+      "mark": true,
+      "label": "Status em tempo real",
+      "note": "quem assinou, quem falta",
+      "t0": 17.3,
+      "speed": 1.0,
+      "delay": 0.4,
+      "ramp": 1.8,
+      "from": [
+        250,
+        220,
+        1260,
+        450
+      ],
+      "to": [
+        760,
+        240,
+        820,
+        410
+      ]
+    },
+    {
+      "at": "Quase",
+      "kind": "facts",
+      "label": "Por que dá pra confiar",
+      "lines": [
+        "18 mil estrelas no GitHub",
+        "Licença AGPL-3.0",
+        "Roda numa VPS de R$ 30"
+      ]
+    },
+    {
+      "at": "Salva",
+      "kind": "cta",
+      "lines": [
+        "SALVA",
+        "PARA TESTAR"
+      ],
+      "sub": "1 ferramenta por semana."
+    }
+  ]
+}
