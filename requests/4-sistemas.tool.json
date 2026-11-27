@@ -1,0 +1,232 @@
+{
+  "tool": "4 sistemas",
+  "handle": "@artisysdev",
+  "header": false,
+  "caption_words": 3,
+  "music": true,
+  "bpm": 104,
+  "voice": "/tmp/real/voz_4sistemas.mp3",
+  "narration": "Quatro sistemas que empresa paga caro, e que estão de graça no GitHub. Um: DocuSeal. Substitui o DocuSign. Você sobe o contrato, arrasta a assinatura, e o cliente assina em segundos. Dois: Traccar. Rastreamento de frota sem mensalidade por veículo. Os caminhões aparecem no mapa em tempo real, com velocidade e endereço. Três: OpenSourcePOS. Um PDV completo. Lança os produtos, fecha a venda, e já sai o cupom. Quatro: RustDesk. O TeamViewer de código aberto, e você aponta pro seu próprio servidor. Comenta SISTEMAS que eu te mando os quatro links. E se a sua empresa ainda paga por isso...",
+  "segments": [
+    {
+      "at": "Quatro",
+      "kind": "hook",
+      "lines": [
+        "4 SISTEMAS QUE",
+        "VOCÊ PAGA CARO"
+      ],
+      "sub": "e estão de graça no GitHub"
+    },
+    {
+      "at": "Um",
+      "kind": "screen",
+      "clip": "/tmp/real/docuseal_real.mp4",
+      "badge": 1,
+      "label": "DocuSeal",
+      "note": "substitui o DocuSign",
+      "t0": 6.0,
+      "speed": 0.8,
+      "from": [
+        180,
+        40,
+        1420,
+        940
+      ],
+      "to": [
+        226,
+        60,
+        1060,
+        740
+      ]
+    },
+    {
+      "at": "Você",
+      "kind": "screen",
+      "clip": "/tmp/real/docuseal_real.mp4",
+      "badge": 1,
+      "label": "Arrasta a assinatura",
+      "t0": 7.3,
+      "speed": 1.9,
+      "from": [
+        480,
+        60,
+        1120,
+        800
+      ],
+      "to": [
+        270,
+        600,
+        860,
+        560
+      ],
+      "ramp": 0.9
+    },
+    {
+      "at": "cliente",
+      "kind": "screen",
+      "clip": "/tmp/real/docuseal_real.mp4",
+      "badge": 1,
+      "mark": true,
+      "label": "Assinado ✓",
+      "t0": 33.0,
+      "speed": 0.6,
+      "from": [
+        330,
+        60,
+        1000,
+        700
+      ],
+      "to": [
+        430,
+        640,
+        740,
+        350
+      ]
+    },
+    {
+      "at": "Dois",
+      "kind": "screen",
+      "clip": "/tmp/real/traccar_real.mp4",
+      "badge": 2,
+      "label": "Traccar",
+      "note": "sem mensalidade por veículo",
+      "t0": 1.0,
+      "speed": 1.0,
+      "from": [
+        0,
+        0,
+        1600,
+        1000
+      ],
+      "to": [
+        380,
+        120,
+        1200,
+        840
+      ]
+    },
+    {
+      "at": "caminhões",
+      "kind": "screen",
+      "clip": "/tmp/real/traccar_real.mp4",
+      "badge": 2,
+      "label": "Frota em tempo real",
+      "t0": 7.5,
+      "speed": 1.0,
+      "from": [
+        380,
+        120,
+        1200,
+        840
+      ],
+      "to": [
+        760,
+        600,
+        460,
+        380
+      ]
+    },
+    {
+      "at": "Três",
+      "kind": "screen",
+      "clip": "/tmp/real/ospos_real.mp4",
+      "badge": 3,
+      "label": "OpenSourcePOS",
+      "note": "PDV completo",
+      "t0": 14.0,
+      "speed": 1.6,
+      "from": [
+        420,
+        150,
+        1060,
+        560
+      ],
+      "to": [
+        440,
+        190,
+        980,
+        420
+      ]
+    },
+    {
+      "at": "fecha",
+      "kind": "screen",
+      "clip": "/tmp/real/ospos_real.mp4",
+      "badge": 3,
+      "label": "Venda fechada",
+      "t0": 30.6,
+      "speed": 1.0,
+      "from": [
+        1050,
+        230,
+        420,
+        330
+      ],
+      "to": [
+        640,
+        290,
+        830,
+        580
+      ]
+    },
+    {
+      "at": "Quatro",
+      "kind": "screen",
+      "clip": "/tmp/real/rustdesk_real.mp4",
+      "badge": 4,
+      "label": "RustDesk",
+      "note": "substitui o TeamViewer",
+      "t0": 0.6,
+      "speed": 1.0,
+      "from": [
+        0,
+        0,
+        1000,
+        700
+      ],
+      "to": [
+        0,
+        0,
+        620,
+        440
+      ]
+    },
+    {
+      "at": "aponta",
+      "kind": "screen",
+      "clip": "/tmp/real/rustdesk_real.mp4",
+      "badge": 4,
+      "label": "Servidor próprio",
+      "t0": 10.6,
+      "speed": 0.9,
+      "from": [
+        200,
+        160,
+        600,
+        380
+      ],
+      "to": [
+        228,
+        200,
+        520,
+        300
+      ]
+    },
+    {
+      "at": "Comenta",
+      "kind": "comment",
+      "top": "COMENTA",
+      "keyword": "SISTEMAS",
+      "sub": "que eu te mando os 4 links"
+    },
+    {
+      "at": "E",
+      "kind": "hook",
+      "lines": [
+        "4 SISTEMAS QUE",
+        "VOCÊ PAGA CARO"
+      ],
+      "sub": "e estão de graça no GitHub"
+    }
+  ]
+}

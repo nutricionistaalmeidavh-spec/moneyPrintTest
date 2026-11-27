@@ -37,7 +37,7 @@ class Clip:
     """Frames da gravação em disco, servidos por tempo com recorte animado."""
 
     def __init__(self, src: Path, work: Path):
-        self.dir = work / f"frames_{src.stem}"
+        self.dir = work / f"frames_{src.parent.name}_{src.stem}"
         if not self.dir.exists():
             self.dir.mkdir(parents=True)
             P.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src,
@@ -142,14 +142,21 @@ def seg_screen(c, t, d, p, clip: Clip):
     a = out_cubic(prog(t, 0, 0.3))
     z0 = p.get("from") or clip.full()
     z1 = p.get("to") or z0
-    k = in_out(prog(t, p.get("delay", 0.5), p.get("ramp", 1.8)))
+    k = out_cubic(prog(t, p.get("delay", 0.0), p.get("ramp", 0.45)))
     rect = lerp_rect(z0, z1, k)
     t_clip = p.get("t0", 0) + t * p.get("speed", 1.0)
     lift = (1 - a) * 40
 
     if p.get("label"):
-        la = out_cubic(prog(t, 0.1, 0.4))
-        text(c, p["label"], W / 2, 452, "sans", fit_size(p["label"], "sans", 62, 920), INK, la, dy=(1 - la) * 16)
+        la = out_cubic(prog(t, 0.0, 0.15))
+        size = fit_size(p["label"], "sans", 62, 820 if p.get("badge") else 920)
+        if p.get("badge"):
+            tw = font("sans", size).measureText(p["label"])
+            bx = W / 2 - (tw + 96) / 2
+            tile(c, bx + 40, 452 - 22, 80, str(p["badge"]), ORANGE, la, scale=0.8 + 0.2 * out_back(prog(t, 0, 0.35)))
+            text(c, p["label"], bx + 100, 452, "sans", size, INK, la, align="left", dy=(1 - la) * 16)
+        else:
+            text(c, p["label"], W / 2, 452, "sans", size, INK, la, dy=(1 - la) * 16)
     if p.get("note"):
         text(c, p["note"], W / 2, WIN[1] + WIN[3] + 82, "serif", 46, MUTED, out_cubic(prog(t, 0.5, 0.4)))
 
@@ -181,7 +188,46 @@ def seg_cta(c, t, d, p, clip):
     text(c, p.get("sub", ""), W / 2, 1050, "serif", 48, ORANGE, out_cubic(prog(t, 0.7, 0.4)))
 
 
-SEGMENTS = {"price": seg_price, "screen": seg_screen, "facts": seg_facts, "cta": seg_cta}
+def seg_hook(c, t, d, p, clip):
+    """Hook: texto gigante já visível no primeiro frame (sem fade), preço entra em seguida."""
+    pulse = 1 + 0.035 * math.sin(min(t, 0.6) / 0.6 * math.pi)
+    c.save(); c.translate(W / 2, 760); c.scale(pulse, pulse); c.translate(-W / 2, -760)
+    for i, ln in enumerate(p["lines"]):
+        col = RED if i == len(p["lines"]) - 1 else INK
+        size = fit_size(ln, "sans", p.get("size", 150) if i else 104, 960)
+        text(c, ln, W / 2, 640 + i * 170, "sans", size, col, 1.0)
+    c.restore()
+    if p.get("sub"):
+        k = out_back(prog(t, 0.35, 0.45))
+        if k > 0:
+            f = font("sansb", 54); tw = f.measureText(p["sub"])
+            rrect(c, W / 2 - tw / 2 - 44, 990, tw + 88, 112, 56, WHITE, min(1, k), shadow=True, scale=0.85 + 0.15 * k)
+            text(c, p["sub"], W / 2, 1066, "sansb", 54, RED, min(1, k))
+
+
+def seg_stat(c, t, d, p, clip):
+    """Prova em número grande."""
+    k = out_back(prog(t, 0.0, 0.5)); a = min(1.0, out_cubic(prog(t, 0, 0.25)))
+    rrect(c, 110, 560, 860, 700, 48, WHITE, a, shadow=True, scale=0.92 + 0.08 * k)
+    n = p["number"]
+    text(c, n, W / 2, 860, "sans", fit_size(n, "sans", 230, 760), ORANGE, a, dy=(1 - k) * 30)
+    text(c, p["label"], W / 2, 980, "sans", fit_size(p["label"], "sans", 62, 760), INK, out_cubic(prog(t, 0.25, 0.35)))
+    if p.get("sub"):
+        text(c, p["sub"], W / 2, 1090, "serif", 46, MUTED, out_cubic(prog(t, 0.45, 0.35)))
+
+
+def seg_comment(c, t, d, p, clip):
+    """CTA de comentário: a palavra-chave em destaque."""
+    a = out_cubic(prog(t, 0, 0.2)); k = out_back(prog(t, 0.12, 0.5))
+    text(c, p.get("top", "COMENTA"), W / 2, 700, "sans", 110, INK, a, dy=(1 - a) * 20)
+    kw = p["keyword"]; ks = fit_size(kw, "sans", 170, 800); f = font("sans", ks); tw = f.measureText(kw)
+    rrect(c, W / 2 - tw / 2 - 60, 770, tw + 120, 230, 60, ORANGE, min(1, k), shadow=True, scale=0.8 + 0.2 * k)
+    text(c, kw, W / 2, 885 + ks * 0.36, "sans", ks, WHITE, min(1, k))
+    text(c, p.get("sub", ""), W / 2, 1110, "serif", 52, MUTED, out_cubic(prog(t, 0.4, 0.35)))
+
+
+SEGMENTS = {"price": seg_price, "screen": seg_screen, "facts": seg_facts, "cta": seg_cta,
+            "hook": seg_hook, "stat": seg_stat, "comment": seg_comment}
 
 
 # ------------------------------------------------------------------ cabeçalho e legendas
@@ -196,13 +242,18 @@ def header(c, t, tool):
 
 
 def captions(c, t, chunks):
-    for ch in chunks:
-        a0, b0 = ch[0][1], ch[-1][2]
-        if not (a0 - 0.12 <= t <= b0 + 0.18):
+    # só uma legenda por vez: a mais recente que já começou
+    live_i = max((i for i, ch in enumerate(chunks) if ch[0][1] - 0.08 <= t), default=None)
+    for i, ch in enumerate(chunks):
+        if i != live_i:
             continue
-        a = out_cubic(prog(t, a0 - 0.12, 0.18)) * (1 - in_out(prog(t, b0, 0.16)))
+        a0, b0 = ch[0][1], ch[-1][2]
+        nxt = chunks[i + 1][0][1] if i + 1 < len(chunks) else b0 + 0.4
+        if t > min(b0 + 0.3, nxt):
+            continue
+        a = out_cubic(prog(t, a0 - 0.08, 0.1))
         words = [w for w, _, _ in ch]
-        size = fit_size(" ".join(words), "sans", 66, 900)
+        size = fit_size(" ".join(words), "sans", 80, 940)
         f = font("sans", size)
         gap = f.measureText(" ")
         total = sum(f.measureText(w) for w in words) + gap * (len(words) - 1)
@@ -227,13 +278,21 @@ def render(man, work: Path, out: Path) -> Path:
     voice = work / "voice.wav"
     total = P.prepare_voice(Path(man["voice"]), voice)
     words = P.word_times(man["narration"], P.speech_intervals(voice, total))
-    chunks = P.caption_chunks(words, 4, 26)
+    chunks = P.caption_chunks(words, man.get("caption_words", 3), 20)
 
     segs = man["segments"]
     starts = anchor(man["narration"], words, segs)
     starts[0] = 0.0
     ends = starts[1:] + [total]
-    clip = Clip(Path(man["clip"]), work)
+    clips: dict[str, Clip] = {}
+
+    def clip_of(seg):
+        path = seg.get("clip") or man.get("clip")
+        if not path:
+            return None
+        if path not in clips:
+            clips[path] = Clip(Path(path), work)
+        return clips[path]
 
     bg = Background()
     surf = skia.Surface(W, H)
@@ -250,9 +309,16 @@ def render(man, work: Path, out: Path) -> Path:
     for i in range(n):
         t = i / FPS
         bg.draw(c, t)
-        header(c, t, man["tool"])
+        if man.get("header", True):
+            header(c, t, man["tool"])
         k = max((j for j, s in enumerate(starts) if t >= s), default=0)
-        SEGMENTS[segs[k]["kind"]](c, t - starts[k], ends[k] - starts[k], segs[k], clip)
+        lt = t - starts[k]
+        pz = 1 + 0.045 * (1 - out_cubic(prog(lt, 0, 0.22))) if k else 1.0
+        c.save(); c.translate(W / 2, H / 2); c.scale(pz, pz); c.translate(-W / 2, -H / 2)
+        SEGMENTS[segs[k]["kind"]](c, lt, ends[k] - starts[k], segs[k], clip_of(segs[k]))
+        c.restore()
+        if k and lt < 0.12:
+            c.drawRect(skia.Rect.MakeWH(W, H), paint(WHITE, 0.45 * (1 - lt / 0.12)))
         captions(c, t, chunks)
         handle(c, t, man.get("handle", ""), total)
         surf.readPixels(info, arr, W * 4)
@@ -267,8 +333,20 @@ def render(man, work: Path, out: Path) -> Path:
     ins = [str(x) for x in ins]
     for j in range(len(cuts)):
         filt[j] = filt[j].replace(f"{{n{j}}}", str(j + 2))
-    mix = f"[1:a]volume=1.0,aformat=channel_layouts=stereo[v];[v]{labels}amix=inputs={len(cuts) + 1}:normalize=0[a]" \
-        if cuts else "[1:a]aformat=channel_layouts=stereo[a]"
+    music = None
+    if man.get("music", True):
+        music = work / "music.wav"
+        make_music(music, total + 0.5, man.get("bpm", 104))
+        ins += ["-i", str(music)]
+    mi = len(cuts) + 2
+    if music:
+        pre = (f"[1:a]aformat=channel_layouts=stereo,asplit=2[v][sc];"
+               f"[{mi}:a]aformat=channel_layouts=stereo,volume=0.32[m0];"
+               f"[m0][sc]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350[m];")
+        mix = pre + f"[v][m]{labels}amix=inputs={len(cuts) + 2}:normalize=0,alimiter=limit=0.95[a]"
+    else:
+        mix = f"[1:a]volume=1.0,aformat=channel_layouts=stereo[v];[v]{labels}amix=inputs={len(cuts) + 1}:normalize=0[a]" \
+            if cuts else "[1:a]aformat=channel_layouts=stereo[a]"
     chain = ";".join(filt + [mix]) if filt else mix
 
     out.mkdir(parents=True, exist_ok=True)
@@ -277,6 +355,44 @@ def render(man, work: Path, out: Path) -> Path:
            "-filter_complex", chain, "-map", "0:v", "-map", "[a]",
            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final])
     return final
+
+
+def make_music(path: Path, seconds: float, bpm: int = 104, sr: int = 44100) -> None:
+    """Batida lo-fi discreta (kick, hat, acorde suave) para ficar por baixo da narração."""
+    n = int(seconds * sr); t = np.arange(n) / sr
+    out = np.zeros(n)
+    beat = 60.0 / bpm
+    rng = np.random.default_rng(7)
+    def env(length, decay):
+        x = np.arange(int(length * sr)) / sr
+        return np.exp(-x / decay)
+    kick_len = 0.35
+    kx = np.arange(int(kick_len * sr)) / sr
+    kick = np.sin(2 * np.pi * (48 + 90 * np.exp(-kx / 0.035)) * kx) * env(kick_len, 0.11)
+    hat = rng.normal(0, 1, int(0.06 * sr)) * env(0.06, 0.012)
+    hat = np.diff(hat, prepend=0)
+    chords = [[220.0, 261.6, 329.6], [196.0, 246.9, 293.7], [174.6, 220.0, 261.6], [196.0, 246.9, 329.6]]
+    b = 0
+    while b * beat < seconds:
+        i = int(b * beat * sr)
+        if b % 2 == 0:
+            seg = kick[: max(0, min(len(kick), n - i))]; out[i:i + len(seg)] += 0.9 * seg
+        hi = int((b + 0.5) * beat * sr)
+        if hi < n:
+            seg = hat[: max(0, min(len(hat), n - hi))]; out[hi:hi + len(seg)] += 0.22 * seg
+        if b % 4 == 0:
+            ch = chords[(b // 4) % len(chords)]
+            L = int(4 * beat * sr); seg_t = np.arange(min(L, n - i)) / sr
+            pad = sum(np.sin(2 * np.pi * f * seg_t) + 0.3 * np.sin(2 * np.pi * 2 * f * seg_t) for f in ch)
+            pad *= np.minimum(1, seg_t / 0.4) * np.exp(-seg_t / 3.0) * 0.07
+            out[i:i + len(pad)] += pad
+        b += 1
+    fade = int(0.6 * sr); out[-fade:] *= np.linspace(1, 0, fade); out[:int(0.05 * sr)] *= np.linspace(0, 1, int(0.05 * sr))
+    out /= max(1e-6, np.abs(out).max()) / 0.8
+    import wave
+    data = (np.stack([out, out], 1) * 32767).astype("<i2")
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(data.tobytes())
 
 
 def anchor(narration, words, segs):

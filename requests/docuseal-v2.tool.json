@@ -1,0 +1,195 @@
+{
+  "tool": "DocuSeal",
+  "handle": "@artisysdev",
+  "header": false,
+  "caption_words": 3,
+  "music": true,
+  "bpm": 104,
+  "voice": "/tmp/real/voz2.mp3",
+  "clip": "/tmp/real/docuseal_real.mp4",
+  "narration": "Pare de pagar DocuSign. Dez pessoas no plano Business Pro custam uns vinte e quatro mil reais por ano. Esse aqui faz a mesma coisa, de graça, rodando no seu servidor. Chama DocuSeal. Você sobe o contrato, arrasta o campo de assinatura, e o cliente assina em segundos. São quase dezoito mil estrelas no GitHub. Comenta ASSINA que eu te mando o link. E se a sua empresa ainda paga DocuSign...",
+  "segments": [
+    {
+      "kind": "hook",
+      "lines": [
+        "PARE DE PAGAR",
+        "DOCUSIGN"
+      ],
+      "sub": "≈ R$ 24 mil por ano",
+      "at": "Pare"
+    },
+    {
+      "at": "Dez",
+      "kind": "stat",
+      "number": "10 pessoas",
+      "label": "no DocuSign Business Pro",
+      "sub": "assinando contrato"
+    },
+    {
+      "at": "vinte",
+      "kind": "price",
+      "villain": "DocuSign",
+      "plan": "Business Pro · 10 usuários",
+      "price": "≈ R$ 24 mil",
+      "per": "por ano, só para assinar"
+    },
+    {
+      "at": "Esse",
+      "kind": "screen",
+      "label": "Alternativa open source",
+      "t0": 6.0,
+      "speed": 0.8,
+      "from": [
+        180,
+        40,
+        1420,
+        940
+      ],
+      "to": [
+        226,
+        60,
+        1060,
+        740
+      ]
+    },
+    {
+      "at": "rodando",
+      "kind": "screen",
+      "label": "Roda no seu servidor",
+      "t0": 6.8,
+      "speed": 0.6,
+      "from": [
+        226,
+        60,
+        1060,
+        740
+      ],
+      "to": [
+        290,
+        160,
+        820,
+        560
+      ]
+    },
+    {
+      "at": "Chama",
+      "kind": "screen",
+      "label": "DocuSeal",
+      "t0": 1.7,
+      "speed": 0.5,
+      "from": [
+        200,
+        0,
+        700,
+        480
+      ],
+      "to": [
+        210,
+        0,
+        400,
+        280
+      ]
+    },
+    {
+      "at": "Você",
+      "kind": "screen",
+      "label": "Sobe o contrato",
+      "t0": 5.3,
+      "speed": 0.9,
+      "from": [
+        600,
+        250,
+        600,
+        420
+      ],
+      "to": [
+        226,
+        60,
+        1060,
+        740
+      ]
+    },
+    {
+      "at": "arrasta",
+      "kind": "screen",
+      "label": "Arrasta a assinatura",
+      "t0": 7.3,
+      "speed": 1.9,
+      "from": [
+        480,
+        60,
+        1120,
+        800
+      ],
+      "to": [
+        270,
+        600,
+        860,
+        560
+      ],
+      "ramp": 0.9
+    },
+    {
+      "at": "cliente",
+      "kind": "screen",
+      "label": "O cliente assina",
+      "t0": 26.9,
+      "speed": 1.2,
+      "from": [
+        480,
+        620,
+        640,
+        440
+      ],
+      "to": [
+        500,
+        640,
+        600,
+        420
+      ]
+    },
+    {
+      "at": "assina",
+      "kind": "screen",
+      "mark": true,
+      "label": "Assinado ✓",
+      "t0": 33.3,
+      "speed": 0.5,
+      "from": [
+        330,
+        60,
+        1000,
+        700
+      ],
+      "to": [
+        430,
+        640,
+        740,
+        350
+      ]
+    },
+    {
+      "at": "São",
+      "kind": "stat",
+      "number": "18 mil",
+      "label": "estrelas no GitHub",
+      "sub": "licença AGPL-3.0"
+    },
+    {
+      "at": "Comenta",
+      "kind": "comment",
+      "top": "COMENTA",
+      "keyword": "ASSINA",
+      "sub": "que eu te mando o link"
+    },
+    {
+      "kind": "hook",
+      "lines": [
+        "PARE DE PAGAR",
+        "DOCUSIGN"
+      ],
+      "sub": "≈ R$ 24 mil por ano",
+      "at": "E"
+    }
+  ]
+}
