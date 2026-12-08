@@ -1,0 +1,297 @@
+{
+ "tool": "Obra na Mão",
+ "handle": "@artisysdev",
+ "header": false,
+ "caption_words": 3,
+ "music": true,
+ "bpm": 104,
+ "voice": "/tmp/real/voz_t60.mp3",
+ "clip": "/tmp/real/obra_demo.mov",
+ "narration": "Sua construtora cresce, mas o lucro some no meio do caminho? Isso acontece quando a obra vive no caderno, no WhatsApp e em dez planilhas. O Obra na Mão junta tudo num lugar só. No painel você vê o saldo, as receitas e as despesas de todas as obras. Cada obra tem suas etapas e subetapas, com prazo e custo. O orçamento é detalhado por material e serviço. No diário de obra fica registrado o que foi feito e quando. A medição sai pronta pra cobrar o cliente. O estoque mostra o material que chegou em cada obra. E as compras ficam ligadas aos pedidos. No financeiro você tem resultado por obra e fluxo de caixa dos próximos trinta dias. Ainda tem o cadastro da equipe e a folha de pagamento. Pagamento único, sem mensalidade. Comenta OBRA que eu te mostro funcionando. Sua construtora cresce, mas o lucro some?",
+ "segments": [
+  {
+   "kind": "hook",
+   "gears": true,
+   "at": "Sua",
+   "lines": [
+    "O LUCRO SOME",
+    "NA OBRA?"
+   ],
+   "sub": "sua construtora cresce...",
+   "gear_labels": [
+    "$",
+    "O",
+    "B",
+    "R"
+   ]
+  },
+  {
+   "kind": "stat",
+   "at": "Isso",
+   "number": "10 planilhas",
+   "label": "+ caderno + WhatsApp",
+   "sub": "e o lucro escapa"
+  },
+  {
+   "kind": "screen",
+   "at": "junta",
+   "label": "Obra na Mão",
+   "t0": 0.2,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "painel",
+   "label": "Painel de comando",
+   "t0": 1.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    150,
+    1300,
+    420
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "etapas",
+   "label": "Etapas e subetapas",
+   "t0": 16.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    900,
+    700
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "orçamento",
+   "label": "Orçamento detalhado",
+   "t0": 37.8,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    900,
+    700
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "diário",
+   "label": "Diário de obra",
+   "t0": 25.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    300,
+    120,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "medição",
+   "label": "Medição pronta",
+   "t0": 44.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    40,
+    900,
+    560
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "estoque",
+   "label": "Estoque por obra",
+   "t0": 51.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    120,
+    1000,
+    700
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "compras",
+   "label": "Compras e pedidos",
+   "t0": 58.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    300,
+    1000,
+    600
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "financeiro",
+   "label": "Resultado por obra",
+   "t0": 68.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "fluxo",
+   "label": "Fluxo de caixa",
+   "t0": 78.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    40,
+    900,
+    560
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "equipe",
+   "label": "Cadastro da equipe",
+   "t0": 84.2,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    40,
+    1000,
+    800
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "folha",
+   "label": "Folha de pagamento",
+   "t0": 95.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "cta",
+   "at": "Pagamento",
+   "lines": [
+    "Pagamento único",
+    "sem mensalidade"
+   ],
+   "sub": "seu pra sempre"
+  },
+  {
+   "kind": "comment",
+   "at": "Comenta",
+   "top": "COMENTA",
+   "keyword": "OBRA",
+   "sub": "que eu te mostro funcionando"
+  },
+  {
+   "kind": "hook",
+   "gears": true,
+   "at": "Sua",
+   "lines": [
+    "O LUCRO SOME",
+    "NA OBRA?"
+   ],
+   "sub": "sua construtora cresce...",
+   "gear_labels": [
+    "$",
+    "O",
+    "B",
+    "R"
+   ]
+  }
+ ],
+ "accent": "#8448EC"
+}

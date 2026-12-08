@@ -1,0 +1,480 @@
+{
+ "tool": "Obra na Mão",
+ "handle": "@artisysdev",
+ "header": false,
+ "caption_words": 3,
+ "music": true,
+ "bpm": 104,
+ "voice": "/tmp/real/voz_t90.mp3",
+ "clip": "/tmp/real/obra_demo.mov",
+ "narration": "Esse é o Obra na Mão, um sistema completo de gestão de obras. Vou te mostrar tudo em noventa segundos. Começa pelo painel de comando: saldo bancário, receitas, despesas e o status de todas as obras. Em obras, você troca de obra sem perder o contexto. Cada obra tem etapas e subetapas. No planejamento entra o cronograma, com prazo, avanço e custo de cada etapa. O diário de obra registra o que foi feito, quem fez e quando. Tarefas e pendências ficam separadas por obra e prioridade. O orçamento é detalhado item por item, material e serviço. As medições saem prontas pra cobrar o cliente. Em suprimentos, o estoque mostra as entradas previstas por obra. As compras viram pedidos, e os contratos ficam guardados com aditivos. No financeiro você tem o resultado por competência, as contas a pagar e o fluxo de caixa com saldo projetado. No RH entra a admissão completa, os funcionários, os cargos e a remuneração. As folhas de ponto e os documentos saem prontos. O importador universal lê sua planilha e reconhece as colunas sozinho. E uma assistente com inteligência artificial responde sobre o financeiro e as obras. Pagamento único, sem mensalidade. Comenta OBRA que eu te mando o link. Esse é o Obra na Mão.",
+ "segments": [
+  {
+   "kind": "hook",
+   "gears": true,
+   "at": "Esse",
+   "lines": [
+    "TOUR COMPLETO",
+    "EM 90 SEGUNDOS"
+   ],
+   "sub": "Obra na Mão",
+   "gear_labels": [
+    "9",
+    "0",
+    "S",
+    "!"
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "Começa",
+   "label": "Painel de comando",
+   "t0": 0.2,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "status",
+   "label": "Status das obras",
+   "t0": 1.5,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    820,
+    330,
+    780,
+    560
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "troca",
+   "label": "Multi-obra",
+   "t0": 4.2,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "etapas",
+   "label": "Etapas e subetapas",
+   "t0": 16.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    900,
+    700
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "cronograma",
+   "label": "Cronograma",
+   "t0": 22.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    900,
+    700
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "diário",
+   "label": "Diário de obra",
+   "t0": 25.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    300,
+    120,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "Tarefas",
+   "label": "Tarefas e pendências",
+   "t0": 32.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "orçamento",
+   "label": "Orçamento item a item",
+   "t0": 37.8,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    900,
+    700
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "medições",
+   "label": "Medições",
+   "t0": 44.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    40,
+    900,
+    560
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "estoque",
+   "label": "Estoque",
+   "t0": 51.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    120,
+    1000,
+    700
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "compras",
+   "label": "Compras → pedidos",
+   "t0": 58.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    300,
+    1000,
+    600
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "contratos",
+   "label": "Contratos e aditivos",
+   "t0": 64.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    300,
+    60,
+    900,
+    650
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "resultado",
+   "label": "DRE por competência",
+   "t0": 68.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "contas",
+   "label": "Contas a pagar",
+   "t0": 71.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "fluxo",
+   "label": "Fluxo de caixa",
+   "t0": 78.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    40,
+    900,
+    560
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "admissão",
+   "label": "Admissão completa",
+   "t0": 81.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "funcionários,",
+   "label": "Funcionários",
+   "t0": 84.2,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    40,
+    1000,
+    800
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "cargos",
+   "label": "Cargos e remuneração",
+   "t0": 91.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "folhas",
+   "label": "Folhas de ponto",
+   "t0": 98.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "documentos",
+   "label": "Modelos de documentos",
+   "t0": 101.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "importador",
+   "label": "Importador universal",
+   "t0": 109.2,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    700,
+    100,
+    800,
+    500
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "assistente",
+   "label": "Assistente com IA",
+   "t0": 113.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    40,
+    900,
+    420
+   ]
+  },
+  {
+   "kind": "cta",
+   "at": "Pagamento",
+   "lines": [
+    "Pagamento único",
+    "sem mensalidade"
+   ],
+   "sub": "seu pra sempre"
+  },
+  {
+   "kind": "comment",
+   "at": "Comenta",
+   "top": "COMENTA",
+   "keyword": "OBRA",
+   "sub": "que eu te mando o link"
+  },
+  {
+   "kind": "hook",
+   "gears": true,
+   "at": "Esse",
+   "lines": [
+    "TOUR COMPLETO",
+    "EM 90 SEGUNDOS"
+   ],
+   "sub": "Obra na Mão",
+   "gear_labels": [
+    "9",
+    "0",
+    "S",
+    "!"
+   ]
+  }
+ ],
+ "accent": "#8448EC"
+}
