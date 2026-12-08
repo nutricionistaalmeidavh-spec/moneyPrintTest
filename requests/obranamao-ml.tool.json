@@ -1,0 +1,197 @@
+{
+ "tool": "Obra na Mão",
+ "handle": "@artisysdev",
+ "header": false,
+ "caption_words": 3,
+ "music": true,
+ "bpm": 104,
+ "voice": "/tmp/real/voz_ml.mp3",
+ "clip": "/tmp/real/obra_demo.mov",
+ "narration": "Sua obra ainda está no caderno e na planilha? O Obra na Mão junta tudo num lugar só. Orçamento detalhado por material e serviço. Diário de obra com cada etapa. Medição pronta pra cobrar o cliente. Estoque e compras por obra, fluxo de caixa e até a folha da equipe. Pagamento único, sem mensalidade. Clica em comprar e organiza sua obra hoje. Sua obra ainda está no caderno?",
+ "segments": [
+  {
+   "kind": "hook",
+   "lines": [
+    "CADERNO E",
+    "PLANILHA?"
+   ],
+   "sub": "sua obra merece mais",
+   "gears": true,
+   "gear_labels": [
+    "O",
+    "B",
+    "R",
+    "A"
+   ],
+   "at": "Sua"
+  },
+  {
+   "kind": "screen",
+   "at": "O",
+   "label": "Obra na Mão",
+   "t0": 0.2,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    20,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "Orçamento",
+   "label": "Orçamento detalhado",
+   "t0": 38.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    900,
+    700
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "Diário",
+   "label": "Diário de obra",
+   "t0": 25.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    300,
+    120,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "Medição",
+   "label": "Medição pronta",
+   "t0": 44.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    40,
+    900,
+    560
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "Estoque",
+   "label": "Estoque por obra",
+   "t0": 51.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    120,
+    1000,
+    700
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "fluxo",
+   "label": "Fluxo de caixa",
+   "t0": 78.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    560
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "folha",
+   "label": "Folha da equipe",
+   "t0": 84.2,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    40,
+    1000,
+    800
+   ]
+  },
+  {
+   "kind": "cta",
+   "at": "Pagamento",
+   "lines": [
+    "Pagamento único",
+    "sem mensalidade"
+   ],
+   "sub": "compra e usa pra sempre"
+  },
+  {
+   "kind": "cta",
+   "at": "Clica",
+   "lines": [
+    "Clica em",
+    "COMPRAR"
+   ],
+   "sub": "e organiza sua obra hoje"
+  },
+  {
+   "kind": "hook",
+   "lines": [
+    "CADERNO E",
+    "PLANILHA?"
+   ],
+   "sub": "sua obra merece mais",
+   "gears": true,
+   "gear_labels": [
+    "O",
+    "B",
+    "R",
+    "A"
+   ],
+   "at": "Sua"
+  }
+ ],
+ "accent": "#8448EC"
+}

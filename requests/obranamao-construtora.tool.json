@@ -1,0 +1,148 @@
+{
+ "tool": "Obra na Mão",
+ "handle": "@artisysdev",
+ "header": false,
+ "caption_words": 3,
+ "music": true,
+ "bpm": 104,
+ "voice": "/tmp/real/voz_ct.mp3",
+ "clip": "/tmp/real/obra_demo.mov",
+ "narration": "Dono de construtora: você sabe quanto cada obra te dá de lucro? O Obra na Mão mostra o resultado de cada obra, receita contra despesa real. O orçamento previsto do lado do gasto de verdade. Medição pronta pra cobrar. Material que não some do estoque. E o caixa dos próximos trinta dias. Comenta OBRA que eu te mostro funcionando. Você sabe quanto cada obra te dá de lucro?",
+ "segments": [
+  {
+   "kind": "hook",
+   "lines": [
+    "QUANTO CADA OBRA",
+    "TE DÁ DE LUCRO?"
+   ],
+   "sub": "dono de construtora",
+   "gears": true,
+   "gear_labels": [
+    "$",
+    "O",
+    "B",
+    "R"
+   ],
+   "at": "Dono"
+  },
+  {
+   "kind": "screen",
+   "at": "O",
+   "label": "Resultado por obra",
+   "t0": 68.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "orçamento",
+   "label": "Previsto × realizado",
+   "t0": 38.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    900,
+    700
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "Medição",
+   "label": "Medição pra cobrar",
+   "t0": 44.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    40,
+    900,
+    560
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "Material",
+   "label": "Estoque sob controle",
+   "t0": 51.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    120,
+    1000,
+    700
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "caixa",
+   "label": "Caixa de 30 dias",
+   "t0": 78.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    560
+   ]
+  },
+  {
+   "kind": "comment",
+   "at": "Comenta",
+   "top": "COMENTA",
+   "keyword": "OBRA",
+   "sub": "que eu te mostro funcionando"
+  },
+  {
+   "kind": "hook",
+   "lines": [
+    "QUANTO CADA OBRA",
+    "TE DÁ DE LUCRO?"
+   ],
+   "sub": "dono de construtora",
+   "gears": true,
+   "gear_labels": [
+    "$",
+    "O",
+    "B",
+    "R"
+   ],
+   "at": "Você"
+  }
+ ],
+ "accent": "#8448EC"
+}

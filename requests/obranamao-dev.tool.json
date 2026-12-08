@@ -1,0 +1,167 @@
+{
+ "tool": "Obra na Mão",
+ "handle": "@artisysdev",
+ "header": false,
+ "caption_words": 3,
+ "music": true,
+ "bpm": 104,
+ "voice": "/tmp/real/voz_dv.mp3",
+ "clip": "/tmp/real/obra_demo.mov",
+ "narration": "Eu construí um sistema de gestão de construtora inteiro, sozinho. Olha o tamanho. Troca de obra sem perder o contexto. Planejamento com etapa, prazo e custo. Resultado por competência contra o realizado. Um importador que reconhece as colunas da planilha sozinho. E uma IA só de leitura, que nunca guarda a chave no aplicativo. Comenta STACK que eu mostro a arquitetura. Eu construí um sistema de gestão de construtora inteiro, sozinho.",
+ "segments": [
+  {
+   "kind": "hook",
+   "lines": [
+    "CONSTRUÍ UM ERP",
+    "SOZINHO"
+   ],
+   "sub": "de construtora, inteiro",
+   "gears": true,
+   "gear_labels": [
+    "E",
+    "R",
+    "P",
+    "!"
+   ],
+   "at": "Eu"
+  },
+  {
+   "kind": "screen",
+   "at": "tamanho.",
+   "label": "Olha o tamanho",
+   "t0": 120.0,
+   "speed": 0.4,
+   "from": [
+    0,
+    0,
+    1600,
+    900
+   ],
+   "to": [
+    0,
+    0,
+    320,
+    900
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "Troca",
+   "label": "Multi-obra",
+   "t0": 4.2,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    20,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "Planejamento",
+   "label": "Planejamento",
+   "t0": 22.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    900,
+    700
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "Resultado",
+   "label": "DRE por competência",
+   "t0": 68.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    60,
+    1000,
+    620
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "importador",
+   "label": "Importador universal",
+   "t0": 109.2,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    700,
+    100,
+    800,
+    500
+   ]
+  },
+  {
+   "kind": "screen",
+   "at": "E",
+   "label": "IA só leitura",
+   "t0": 113.0,
+   "speed": 0.5,
+   "from": [
+    250,
+    0,
+    1350,
+    900
+   ],
+   "to": [
+    260,
+    40,
+    900,
+    420
+   ]
+  },
+  {
+   "kind": "comment",
+   "at": "Comenta",
+   "top": "COMENTA",
+   "keyword": "STACK",
+   "sub": "que eu mostro a arquitetura"
+  },
+  {
+   "kind": "hook",
+   "lines": [
+    "CONSTRUÍ UM ERP",
+    "SOZINHO"
+   ],
+   "sub": "de construtora, inteiro",
+   "gears": true,
+   "gear_labels": [
+    "E",
+    "R",
+    "P",
+    "!"
+   ],
+   "at": "Eu"
+  }
+ ],
+ "accent": "#8448EC"
+}
